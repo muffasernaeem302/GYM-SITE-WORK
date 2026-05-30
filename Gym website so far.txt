@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>muffiFit | Unleash Your Inner Beast</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            neon: '#39FF14',
+                            glow: 'rgba(57, 255, 20, 0.4)',
+                            darkBg: '#080808',
+                            darkCard: '#121212',
+                            accentOrange: '#FF5E36',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-glow': '0 0 20px rgba(57, 255, 20, 0.25)',
+                        'neon-glowing-btn': '0 0 15px rgba(57, 255, 20, 0.5)',
+                        'orange-glow': '0 0 20px rgba(255, 94, 54, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styling for sleek dark elements and scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #39FF14;
+        }
+        
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-nav {
+            background: rgba(8, 8, 8, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Glowing text animation matching your logo exactly */
+        .logo-glow {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.65), 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(57, 255, 20, 0.4); }
+            50% { text-shadow: 0 0 20px rgba(57, 255, 20, 0.8); }
+        }
+        .animate-neon-pulse {
+            animation: pulse-glow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-darkBg text-gray-100 font-sans selection:bg-brand-neon selection:text-black overflow-x-hidden">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo matching uploaded logo image tightly -->
+            <a href="#" class="flex items-center">
+                <span class="font-display font-black text-2xl tracking-tighter text-white select-none">
+                    muffi<span class="text-brand-neon logo-glow -ml-[4px] font-black">Fit</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wide">
+                <a href="#hero" class="text-gray-300 hover:text-brand-neon transition-colors duration-200">Home</a>
+                <a href="#features" class="text-gray-300 hover:text-brand-neon transition-colors duration-200">Amenities</a>
+                <a href="#classes" class="text-gray-300 hover:text-brand-neon transition-colors duration-200">Classes</a>
+                <a href="#pricing" class="text-gray-300 hover:text-brand-neon transition-colors duration-200">Membership</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-brand-neon transition-colors duration-200">Transformations</a>
+                <a href="#admin" class="text-brand-neon hover:text-white transition-colors duration-200 flex items-center gap-1">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Admin Workspace
+                </a>
+            </nav>
+
+            <!-- CTA Desktop -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button onclick="openModal('Start Your Journey', 'Ready to hit your peak? Submit your details to claim a free pass!')" class="px-5 py-2.5 rounded-full text-sm font-bold bg-brand-neon text-black hover:bg-white hover:scale-105 transition-all duration-300 shadow-neon-glowing-btn">
+                    Join Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-brand-darkBg border-b border-neutral-800 transition-all duration-300 ease-in-out" id="mobile-drawer">
+            <div class="px-6 py-8 flex flex-col space-y-5 text-lg font-medium">
+                <a href="#hero" class="text-gray-300 hover:text-brand-neon py-2 transition-colors duration-200" onclick="toggleMobileMenu()">Home</a>
+                <a href="#features" class="text-gray-300 hover:text-brand-neon py-2 transition-colors duration-200" onclick="toggleMobileMenu()">Amenities</a>
+                <a href="#classes" class="text-gray-300 hover:text-brand-neon py-2 transition-colors duration-200" onclick="toggleMobileMenu()">Classes</a>
+                <a href="#pricing" class="text-gray-300 hover:text-brand-neon py-2 transition-colors duration-200" onclick="toggleMobileMenu()">Membership</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-brand-neon py-2 transition-colors duration-200" onclick="toggleMobileMenu()">Transformations</a>
+                <a href="#admin" class="text-brand-neon hover:text-white py-2 transition-colors duration-200 flex items-center gap-2" onclick="toggleMobileMenu()">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Admin Workspace
+                </a>
+                <button onclick="toggleMobileMenu(); openModal('Start Your Journey', 'Ready to hit your peak? Submit your details to claim a free pass!')" class="w-full py-3 rounded-full text-center font-bold bg-brand-neon text-black hover:bg-white transition-all duration-300 shadow-neon-glowing-btn">
+                    Join Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <!-- Hero Background Video/Image Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-darkBg via-brand-darkBg/90 to-transparent z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-darkBg via-transparent to-brand-darkBg/50 z-10"></div>
+            <!-- Dynamic high quality gym visual asset -->
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop" 
+                 alt="High energy training gym atmosphere" 
+                 class="w-full h-full object-cover opacity-30 select-none pointer-events-none"
+                 onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop'">
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Grid: Text Content -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Tagline -->
+                <div class="inline-flex items-center space-x-2 bg-neutral-900 border border-neutral-800 rounded-full py-1.5 px-4 text-xs font-semibold tracking-wide uppercase text-brand-neon">
+                    <span class="w-2 h-2 rounded-full bg-brand-neon animate-ping"></span>
+                    <span>Exclusive Elite Performance Arena</span>
+                </div>
+                <!-- Main Header -->
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-black tracking-tight leading-tight text-white uppercase">
+                    Unleash Your<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon via-emerald-300 to-teal-400">
+                        Inner Beast
+                    </span>
+                </h1>
+                <!-- Sub text -->
+                <p class="text-gray-400 text-lg sm:text-xl max-w-xl leading-relaxed">
+                    Elevate your potential with world-class coaches, high-end commercial strength modules, luxury recovery spaces, and a ruthless tracking community. 
+                </p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                    <button onclick="openModal('Claim Your Free Pass', 'Enter your name and email to receive a VIP 3-Day pass straight to your inbox.')" class="px-8 py-4 bg-brand-neon text-black font-extrabold rounded-full tracking-wide uppercase shadow-neon-glowing-btn hover:bg-white hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span>Start Free Trial</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#classes" class="px-8 py-4 bg-transparent border border-neutral-700 text-white font-semibold rounded-full tracking-wide hover:border-brand-neon hover:text-brand-neon transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span>Explore Classes</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Grid: Stats & Visual Deck -->
+            <div class="lg:col-span-5 relative">
+                <!-- Stats Floating Deck -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Stat Item 1 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-neutral-800 relative overflow-hidden group hover:border-brand-neon/40 transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-3 text-brand-neon opacity-10 group-hover:opacity-100 transition-opacity">
+                            <i data-lucide="users" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-4xl font-display font-black text-white">1K</h3>
+                        <p class="text-gray-400 text-xs uppercase tracking-wider font-semibold mt-2">Active Members</p>
+                    </div>
+                    <!-- Stat Item 2 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-neutral-800 relative overflow-hidden group hover:border-brand-neon/40 transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-3 text-brand-neon opacity-10 group-hover:opacity-100 transition-opacity">
+                            <i data-lucide="award" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-4xl font-display font-black text-brand-neon">5</h3>
+                        <p class="text-gray-400 text-xs uppercase tracking-wider font-semibold mt-2">Elite Coaches</p>
+                    </div>
+                    <!-- Stat Item 3 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-neutral-800 relative overflow-hidden group hover:border-brand-neon/40 transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-3 text-brand-neon opacity-10 group-hover:opacity-100 transition-opacity">
+                            <i data-lucide="dumbbell" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-4xl font-display font-black text-white">30</h3>
+                        <p class="text-gray-400 text-xs uppercase tracking-wider font-semibold mt-2">Premium Machines</p>
+                    </div>
+                    <!-- Stat Item 4 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-neutral-800 relative overflow-hidden group hover:border-brand-neon/40 transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-3 text-brand-neon opacity-10 group-hover:opacity-100 transition-opacity">
+                            <i data-lucide="zap" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-4xl font-display font-black text-white">80%</h3>
+                        <p class="text-gray-400 text-xs uppercase tracking-wider font-semibold mt-2">Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY PILLARS / AMENITIES GRID (Padding-bottom adjusted from pb-24 to pb-8) -->
+    <section id="features" class="pt-24 pb-8 relative bg-black/60 border-t border-neutral-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center space-y-4 max-w-3xl mx-auto mb-16">
+                <span class="text-brand-neon text-xs font-bold tracking-widest uppercase">Premium Infrastructure</span>
+                <h2 class="text-3xl sm:text-5xl font-display font-extrabold uppercase text-white">Designed For Domination</h2>
+                <div class="w-24 h-1 bg-brand-neon mx-auto"></div>
+                <p class="text-gray-400 text-base sm:text-lg">No compromises. Every corner of our facilities is engineered to support extreme physical training and maximum modern recovery.</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 rounded-2xl border border-neutral-800 hover:border-brand-neon transition-all duration-500 hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-brand-neon mb-6 group-hover:bg-brand-neon group-hover:text-black transition-all duration-300">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">24/7 Premium Access</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Workout on your terms. Our biometric entry grants unrestricted access to elite training sectors 24 hours a day, 365 days a year.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-8 rounded-2xl border border-neutral-800 hover:border-brand-neon transition-all duration-500 hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-brand-neon mb-6 group-hover:bg-brand-neon group-hover:text-black transition-all duration-300">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Elite Coaching</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Work closely with credentialed sports scientists and champion powerlifters committed to customizing your hypertrophy programs.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-8 rounded-2xl border border-neutral-800 hover:border-brand-neon transition-all duration-500 hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-brand-neon mb-6 group-hover:bg-brand-neon group-hover:text-black transition-all duration-300">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Luxury Recovery Spa</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Accelerate physiological repair inside our state-of-the-art cold plunge chambers, infrared saunas, and compression lounges.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel p-8 rounded-2xl border border-neutral-800 hover:border-brand-neon transition-all duration-500 hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-brand-neon mb-6 group-hover:bg-brand-neon group-hover:text-black transition-all duration-300">
+                        <i data-lucide="anvil" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Heavyweight Zone</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Dominate your lifts on Olympic-grade competition barbells, calibrated steel plates, heavy dumbells up to 150 lbs, and monolithic rigs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DYNAMIC CLASS SCHEDULE & FILTER (Padding-top adjusted from pt-24 to pt-8) -->
+    <section id="classes" class="pt-8 pb-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+                <div class="space-y-4">
+                    <span class="text-brand-neon text-xs font-bold tracking-widest uppercase">Class Timetable</span>
+                    <h2 class="text-3xl sm:text-5xl font-display font-extrabold uppercase text-white">Our Daily Schedules</h2>
+                    <p class="text-gray-400 max-w-lg">Filter through specific workout formats to find professional slots optimized for beginner and master levels.</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 text-sm">
+                    <button onclick="filterClasses('all')" id="btn-all" class="class-filter-btn px-5 py-2.5 rounded-full font-bold bg-brand-neon text-black transition-all duration-300">
+                        All Classes
+                    </button>
+                    <button onclick="filterClasses('cardio')" id="btn-cardio" class="class-filter-btn px-5 py-2.5 rounded-full font-bold bg-neutral-900 text-gray-400 hover:text-white border border-neutral-800 transition-all duration-300">
+                        Cardio & HIIT
+                    </button>
+                    <button onclick="filterClasses('strength')" id="btn-strength" class="class-filter-btn px-5 py-2.5 rounded-full font-bold bg-neutral-900 text-gray-400 hover:text-white border border-neutral-800 transition-all duration-300">
+                        Strength Training
+                    </button>
+                    <button onclick="filterClasses('yoga')" id="btn-yoga" class="class-filter-btn px-5 py-2.5 rounded-full font-bold bg-neutral-900 text-gray-400 hover:text-white border border-neutral-800 transition-all duration-300">
+                        Yoga & Pilates
+                    </button>
+                    <button onclick="filterClasses('mma')" id="btn-mma" class="class-filter-btn px-5 py-2.5 rounded-full font-bold bg-neutral-900 text-gray-400 hover:text-white border border-neutral-800 transition-all duration-300">
+                        Combat Sports
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timetable Cards Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="class-grid">
+                <!-- Class 1 -->
+                <div class="class-card glass-panel rounded-2xl border border-neutral-800 overflow-hidden hover:border-brand-neon transition-all duration-300 flex flex-col justify-between" data-category="strength">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600" alt="Iron Pump" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full">STRENGTH</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs text-brand-neon font-bold tracking-wider uppercase">MON, WED, FRI</span>
+                                <span class="text-xs text-gray-400">07:00 AM - 08:30 AM</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Iron Hypertrophy</h3>
+                            <p class="text-gray-400 text-sm mb-6">Unleash peak mechanical tension targeting essential compound lifts and accessory splits.</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-neutral-800/60">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden">
+                                    <div class="w-full h-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150')"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-gray-300">Coach Marcus</span>
+                            </div>
+                            <button onclick="openModal('Book Iron Hypertrophy Class', 'Confirm your slot request for Iron Hypertrophy. Limited slots available!')" class="text-xs font-bold text-brand-neon hover:text-white flex items-center space-x-1 transition-colors">
+                                <span>Register</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class 2 -->
+                <div class="class-card glass-panel rounded-2xl border border-neutral-800 overflow-hidden hover:border-brand-neon transition-all duration-300 flex flex-col justify-between" data-category="cardio">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?q=80&w=600" alt="HIIT Blast" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full">CARDIO</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs text-brand-neon font-bold tracking-wider uppercase">TUE, THU</span>
+                                <span class="text-xs text-gray-400">09:00 AM - 10:00 AM</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Metcon Oxygen Burn</h3>
+                            <p class="text-gray-400 text-sm mb-6">High intensity functional circuit training programmed for fat loss and cardiovascular output.</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-neutral-800/60">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden">
+                                    <div class="w-full h-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150')"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-gray-300">Coach Adrian</span>
+                            </div>
+                            <button onclick="openModal('Book Metcon Oxygen Burn Class', 'Confirm your slot request for Metcon Oxygen Burn. Limited slots available!')" class="text-xs font-bold text-brand-neon hover:text-white flex items-center space-x-1 transition-colors">
+                                <span>Register</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class 3 -->
+                <div class="class-card glass-panel rounded-2xl border border-neutral-800 overflow-hidden hover:border-brand-neon transition-all duration-300 flex flex-col justify-between" data-category="yoga">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600" alt="Zen Flow" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full">YOGA</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs text-brand-neon font-bold tracking-wider uppercase">DAILY</span>
+                                <span class="text-xs text-gray-400">06:00 AM - 07:00 AM</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Yin Recovery Flow</h3>
+                            <p class="text-gray-400 text-sm mb-6">A deep stretching module for mental balance, flexibility, joint mobilization, and breathwork.</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-neutral-800/60">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden">
+                                    <div class="w-full h-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1534751516642-a131ffd473fd?q=80&w=150')"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-gray-300">Coach Seraphina</span>
+                            </div>
+                            <button onclick="openModal('Book Yin Recovery Flow Class', 'Confirm your slot request for Yin Recovery Flow. Limited slots available!')" class="text-xs font-bold text-brand-neon hover:text-white flex items-center space-x-1 transition-colors">
+                                <span>Register</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class 4 -->
+                <div class="class-card glass-panel rounded-2xl border border-neutral-800 overflow-hidden hover:border-brand-neon transition-all duration-300 flex flex-col justify-between" data-category="mma">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1517438322307-e67111335449?q=80&w=600" alt="Kickboxing" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full">COMBAT</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs text-brand-neon font-bold tracking-wider uppercase">TUE, THU</span>
+                                <span class="text-xs text-gray-400">06:00 PM - 07:30 PM</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Asylum Strike Muay Thai</h3>
+                            <p class="text-gray-400 text-sm mb-6">Master the art of eight limbs. Striking drills, tactical clinching, and high aerobic combat conditioning.</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-neutral-800/60">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden">
+                                    <div class="w-full h-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150')"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-gray-300">Coach Jaxson</span>
+                            </div>
+                            <button onclick="openModal('Book Asylum Strike Muay Thai Class', 'Confirm your slot request for Asylum Strike Muay Thai. Limited slots available!')" class="text-xs font-bold text-brand-neon hover:text-white flex items-center space-x-1 transition-colors">
+                                <span>Register</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class 5 -->
+                <div class="class-card glass-panel rounded-2xl border border-neutral-800 overflow-hidden hover:border-brand-neon transition-all duration-300 flex flex-col justify-between" data-category="strength">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=600" alt="Barbell" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full">STRENGTH</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs text-brand-neon font-bold tracking-wider uppercase">SATURDAY</span>
+                                <span class="text-xs text-gray-400">10:00 AM - 12:00 PM</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">muffiFit Olympic Lifting</h3>
+                            <p class="text-gray-400 text-sm mb-6">Expert technical training focused entirely on perfect execution of snatch, clean, and jerk dynamics.</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-neutral-800/60">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden">
+                                    <div class="w-full h-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150')"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-gray-300">Coach Marcus</span>
+                            </div>
+                            <button onclick="openModal('Book muffiFit Olympic Lifting Class', 'Confirm your slot request for muffiFit Olympic Lifting. Limited slots available!')" class="text-xs font-bold text-brand-neon hover:text-white flex items-center space-x-1 transition-colors">
+                                <span>Register</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class 6 -->
+                <div class="class-card glass-panel rounded-2xl border border-neutral-800 overflow-hidden hover:border-brand-neon transition-all duration-300 flex flex-col justify-between" data-category="cardio">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600" alt="Rowing" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full">CARDIO</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs text-brand-neon font-bold tracking-wider uppercase">MON, WED</span>
+                                <span class="text-xs text-gray-400">05:00 PM - 06:00 PM</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Rogue Endurance Row</h3>
+                            <p class="text-gray-400 text-sm mb-6">Targeted split coaching on concept2 rowers combined with kettlebell conditioning complexes.</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-neutral-800/60">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden">
+                                    <div class="w-full h-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150')"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-gray-300">Coach Adrian</span>
+                            </div>
+                            <button onclick="openModal('Book Rogue Endurance Row Class', 'Confirm your slot request for Rogue Endurance Row. Limited slots available!')" class="text-xs font-bold text-brand-neon hover:text-white flex items-center space-x-1 transition-colors">
+                                <span>Register</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MEMBERSHIP PRICING TIER -->
+    <section id="pricing" class="py-24 relative bg-black/60 border-t border-b border-neutral-900">
+        <!-- Floating Ambient Light effects -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-neon/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-accentOrange/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center space-y-4 max-w-3xl mx-auto mb-12">
+                <span class="text-brand-neon text-xs font-bold tracking-widest uppercase">Affordable Dominance</span>
+                <h2 class="text-3xl sm:text-5xl font-display font-extrabold uppercase text-white">Invest In Your Form</h2>
+                <div class="w-24 h-1 bg-brand-neon mx-auto"></div>
+                <p class="text-gray-400">Pick the level that best fuels your target and get direct access to modern, state of the art spaces immediately.</p>
+            </div>
+
+            <!-- Toggle Selector -->
+            <div class="flex items-center justify-center space-x-4 mb-16">
+                <span class="text-sm font-semibold tracking-wide text-gray-300">Bill Monthly</span>
+                <!-- Switch -->
+                <button onclick="togglePricing()" id="pricing-toggle-container" class="w-16 h-8 bg-neutral-800 border border-neutral-700 rounded-full relative flex items-center p-1 cursor-pointer transition-colors duration-300">
+                    <span id="toggle-indicator" class="w-6 h-6 rounded-full bg-brand-neon absolute left-1 transition-all duration-300"></span>
+                </button>
+                <span class="text-sm font-semibold tracking-wide text-gray-300 flex items-center space-x-2">
+                    <span>Bill Annually</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-brand-neon text-black uppercase tracking-wider">Save 20%</span>
+                </span>
+            </div>
+
+            <!-- Tiers Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Tier 1: Basic -->
+                <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-neutral-800 flex flex-col justify-between hover:border-neutral-700 transition-all duration-300">
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-xs font-bold tracking-widest text-gray-400 uppercase">Base Entry</span>
+                            <h3 class="text-2xl font-display font-extrabold text-white uppercase mt-1">BASIC CORE</h3>
+                        </div>
+                        <div class="mb-8">
+                            <div class="flex items-baseline">
+                                <span class="text-4xl font-display font-black text-white">$</span>
+                                <span class="text-6xl font-display font-black text-white tracking-tight" id="price-basic">29</span>
+                                <span class="text-gray-400 text-sm font-medium ml-2" id="period-basic">/ month</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2" id="billed-basic">Billed month-to-month</p>
+                        </div>
+                        
+                        <!-- Divider -->
+                        <div class="w-full h-px bg-neutral-800 my-6"></div>
+
+                        <!-- Feature List -->
+                        <ul class="space-y-4 text-sm font-medium text-gray-300 mb-8">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>24/7 Access to Main Facility</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Premium Weightlifting Sector</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Locker Room & Shower Access</span>
+                            </li>
+                            <li class="flex items-center space-x-3 text-neutral-500 line-through">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                                <span>Free Guest Passes</span>
+                            </li>
+                            <li class="flex items-center space-x-3 text-neutral-500 line-through">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                                <span>Infrared Sauna Session Access</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('Purchase Basic Plan', 'You are registering for the Basic Plan. Complete details to request your activation code!')" class="w-full py-4 rounded-xl font-bold bg-neutral-900 border border-neutral-800 text-white hover:bg-neutral-800 transition-colors">
+                        Select Plan
+                    </button>
+                </div>
+
+                <!-- Tier 2: Pro (Highlighted) -->
+                <div class="relative bg-neutral-900 rounded-3xl p-8 sm:p-10 border-2 border-brand-neon shadow-neon-glow flex flex-col justify-between transform lg:-translate-y-4 hover:scale-[1.02] transition-all duration-300">
+                    <span class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-neon text-black text-xs font-black tracking-widest uppercase px-6 py-1.5 rounded-full shadow-neon-glowing-btn">
+                        MOST POPULAR
+                    </span>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-xs font-bold tracking-widest text-brand-neon uppercase">Intermediate Athlete</span>
+                            <h3 class="text-2xl font-display font-extrabold text-white uppercase mt-1">PRO EXCEL</h3>
+                        </div>
+                        <div class="mb-8">
+                            <div class="flex items-baseline">
+                                <span class="text-4xl font-display font-black text-white">$</span>
+                                <span class="text-6xl font-display font-black text-white tracking-tight text-brand-neon" id="price-pro">59</span>
+                                <span class="text-gray-400 text-sm font-medium ml-2" id="period-pro">/ month</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2" id="billed-pro">Billed month-to-month</p>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="w-full h-px bg-neutral-800 my-6"></div>
+
+                        <!-- Feature List -->
+                        <ul class="space-y-4 text-sm font-medium text-gray-300 mb-8">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>All Basic Features Included</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Unlimited Group Fitness Classes</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>2 Monthly Guest Passes</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Infrared Sauna & Steam Rooms</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Complimentary Fitness Assessment</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('Purchase Pro Plan', 'Excellent choice! You are registering for the Pro Excel Plan. Complete details to claim your welcome gear!')" class="w-full py-4 rounded-xl font-bold bg-brand-neon text-black hover:bg-white hover:scale-105 transition-all duration-300 shadow-neon-glowing-btn">
+                        Select Pro Plan
+                    </button>
+                </div>
+
+                <!-- Tier 3: Elite -->
+                <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-neutral-800 flex flex-col justify-between hover:border-neutral-700 transition-all duration-300">
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-xs font-bold tracking-widest text-brand-accentOrange uppercase font-display">Ultimate Tier</span>
+                            <h3 class="text-2xl font-display font-extrabold text-white uppercase mt-1">BLACK ELITE</h3>
+                        </div>
+                        <div class="mb-8">
+                            <div class="flex items-baseline">
+                                <span class="text-4xl font-display font-black text-white">$</span>
+                                <span class="text-6xl font-display font-black text-white tracking-tight" id="price-elite">99</span>
+                                <span class="text-gray-400 text-sm font-medium ml-2" id="period-elite">/ month</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2" id="billed-elite">Billed month-to-month</p>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="w-full h-px bg-neutral-800 my-6"></div>
+
+                        <!-- Feature List -->
+                        <ul class="space-y-4 text-sm font-medium text-gray-300 mb-8">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>All Pro Features Included</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Dedicated Sports Nutritionist Plan</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Unlimited Premium Guest Passes</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>Cryotherapy & Recovery Chambers</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-neon"></i>
+                                <span>1-on-1 Personal Coaching (2x/mo)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('Purchase Black Elite Plan', 'Welcome to the elite tier. Enter details to set up your customized luxury physical assessment!')" class="w-full py-4 rounded-xl font-bold bg-neutral-900 border border-neutral-800 text-white hover:bg-neutral-800 transition-colors">
+                        Select Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS & SOCIAL PROOF -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header -->
+            <div class="text-center space-y-4 max-w-3xl mx-auto mb-16">
+                <span class="text-brand-neon text-xs font-bold tracking-widest uppercase">muffiFit Testimonials</span>
+                <h2 class="text-3xl sm:text-5xl font-display font-extrabold uppercase text-white">Before & After Stories</h2>
+                <div class="w-24 h-1 bg-brand-neon mx-auto"></div>
+                <p class="text-gray-400">See real physical updates from members who completely restructured their bodies and habits at muffiFit.</p>
+            </div>
+
+            <!-- Testimonial Slider Structure -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden relative min-h-[420px] rounded-3xl glass-panel p-8 sm:p-12 border border-neutral-800">
+                    
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide flex flex-col md:flex-row items-center gap-8 transition-opacity duration-500 block">
+                        <!-- Left Side: Visual Progress Panel -->
+                        <div class="w-full md:w-2/5 flex flex-col space-y-2">
+                            <div class="flex gap-2">
+                                <div class="relative flex-1 h-44 rounded-2xl overflow-hidden border border-neutral-800">
+                                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=300" alt="Before" class="w-full h-full object-cover filter grayscale">
+                                    <span class="absolute bottom-2 left-2 px-2 py-0.5 bg-neutral-900/80 text-[10px] font-black tracking-widest uppercase text-white rounded">BEFORE</span>
+                                </div>
+                                <div class="relative flex-1 h-44 rounded-2xl overflow-hidden border border-brand-neon">
+                                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=300" alt="After" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 left-2 px-2 py-0.5 bg-brand-neon text-[10px] font-black tracking-widest uppercase text-black rounded">WEEK 16</span>
+                                </div>
+                            </div>
+                            <span class="text-center text-xs text-gray-500 italic">Individual results may vary based on intensity.</span>
+                        </div>
+                        <!-- Right Side: Content -->
+                        <div class="w-full md:w-3/5 space-y-4">
+                            <div class="flex text-brand-neon">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <p class="text-gray-300 text-lg italic leading-relaxed">
+                                "muffiFit completely reformed my body composition. The coaching is science-based, and the recovery amenities made certain I could go all out every single workout."
+                            </p>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">David Fletcher</h4>
+                                <p class="text-xs font-bold text-brand-neon uppercase tracking-widest mt-0.5">Lost 22lbs fat & Gained 14lbs muscle</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide flex flex-col md:flex-row items-center gap-8 transition-opacity duration-500 hidden">
+                        <!-- Left Side: Visual Progress Panel -->
+                        <div class="w-full md:w-2/5 flex flex-col space-y-2">
+                            <div class="flex gap-2">
+                                <div class="relative flex-1 h-44 rounded-2xl overflow-hidden border border-neutral-800">
+                                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=300" alt="Before" class="w-full h-full object-cover filter grayscale">
+                                    <span class="absolute bottom-2 left-2 px-2 py-0.5 bg-neutral-900/80 text-[10px] font-black tracking-widest uppercase text-white rounded">BEFORE</span>
+                                </div>
+                                <div class="relative flex-1 h-44 rounded-2xl overflow-hidden border border-brand-neon">
+                                    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=300" alt="After" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 left-2 px-2 py-0.5 bg-brand-neon text-[10px] font-black tracking-widest uppercase text-black rounded">WEEK 24</span>
+                                </div>
+                            </div>
+                            <span class="text-center text-xs text-gray-500 italic font-medium">Individual results may vary based on intensity.</span>
+                        </div>
+                        <!-- Right Side: Content -->
+                        <div class="w-full md:w-3/5 space-y-4">
+                            <div class="flex text-brand-neon">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <p class="text-gray-300 text-lg italic leading-relaxed">
+                                "I was skeptical about finding trainers who actually knew physical conditioning. The muffiFit Coaches are elite—they rebuilt my posture and doubled my squat."
+                            </p>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Samantha Wright</h4>
+                                <p class="text-xs font-bold text-brand-neon uppercase tracking-widest mt-0.5">Strength Athlete / Triathlete</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Buttons -->
+                <button onclick="prevSlide()" class="absolute top-1/2 -left-4 sm:-left-6 transform -translate-y-1/2 w-12 h-12 rounded-full glass-panel border border-neutral-800 flex items-center justify-center text-white hover:text-brand-neon hover:border-brand-neon transition-all focus:outline-none" aria-label="Previous Slide">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute top-1/2 -right-4 sm:-right-6 transform -translate-y-1/2 w-12 h-12 rounded-full glass-panel border border-neutral-800 flex items-center justify-center text-white hover:text-brand-neon hover:border-brand-neon transition-all focus:outline-none" aria-label="Next Slide">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT DETAILS & WORKSPACE SECTION (To ease work for gym administration) -->
+    <section id="admin" class="py-24 relative bg-black border-t border-neutral-900 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center space-y-4 max-w-3xl mx-auto mb-16">
+                <span class="text-brand-neon text-xs font-bold tracking-widest uppercase">Workspace Management Portal</span>
+                <h2 class="text-3xl sm:text-5xl font-display font-extrabold uppercase text-white">Member & Lead Manager</h2>
+                <div class="w-24 h-1 bg-brand-neon mx-auto"></div>
+                <p class="text-gray-400">Add, track, and manage customer accounts directly from this panel. All client information is persisted locally in real time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Add Customer Form Panel -->
+                <div class="lg:col-span-4 glass-panel p-6 sm:p-8 rounded-3xl border border-neutral-800 space-y-6">
+                    <div class="flex items-center space-x-2 text-brand-neon">
+                        <i data-lucide="user-plus" class="w-5 h-5"></i>
+                        <h3 class="text-lg font-bold uppercase tracking-wide text-white">Register Customer</h3>
+                    </div>
+                    
+                    <form id="admin-add-client-form" onsubmit="addCustomer(event)" class="space-y-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold uppercase text-gray-400">Full Name</label>
+                            <input type="text" id="cust-name" required placeholder="Marcus Aurelius" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-neon transition-colors text-sm">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold uppercase text-gray-400">Email Address</label>
+                            <input type="email" id="cust-email" required placeholder="marcus@empire.com" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-neon transition-colors text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold uppercase text-gray-400">Membership tier</label>
+                                <select id="cust-plan" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-3 text-white text-sm focus:outline-none focus:border-brand-neon">
+                                    <option value="Basic Core">Basic Core</option>
+                                    <option value="Pro Excel">Pro Excel</option>
+                                    <option value="Black Elite">Black Elite</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold uppercase text-gray-400">status</label>
+                                <select id="cust-status" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-3 text-white text-sm focus:outline-none focus:border-brand-neon">
+                                    <option value="Active">Active</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-brand-neon text-black font-extrabold uppercase tracking-wider rounded-xl hover:bg-white hover:scale-[1.02] transition-all duration-300 shadow-neon-glowing-btn text-xs">
+                            Add Customer Record
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Database/Records Grid Table -->
+                <div class="lg:col-span-8 flex flex-col space-y-6">
+                    <!-- Stats Bar inside Dashboard -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-neutral-950 p-4 rounded-2xl border border-neutral-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Total Database</p>
+                                <h4 class="text-2xl font-display font-black text-white mt-1" id="dash-total">0</h4>
+                            </div>
+                            <div class="p-2.5 bg-neutral-900 rounded-xl text-brand-neon"><i data-lucide="database" class="w-5 h-5"></i></div>
+                        </div>
+                        <div class="bg-neutral-950 p-4 rounded-2xl border border-neutral-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Active Tier</p>
+                                <h4 class="text-2xl font-display font-black text-brand-neon mt-1" id="dash-active">0</h4>
+                            </div>
+                            <div class="p-2.5 bg-neutral-900 rounded-xl text-brand-neon"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+                        </div>
+                        <div class="bg-neutral-950 p-4 rounded-2xl border border-neutral-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Est. Revenue</p>
+                                <h4 class="text-2xl font-display font-black text-white mt-1" id="dash-revenue">$0</h4>
+                            </div>
+                            <div class="p-2.5 bg-neutral-900 rounded-xl text-brand-neon"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Client Table Container -->
+                    <div class="glass-panel rounded-3xl border border-neutral-800 overflow-hidden">
+                        <!-- Table Search & Filter Bar -->
+                        <div class="p-4 sm:p-6 border-b border-neutral-800 flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center">
+                            <span class="text-sm font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brand-neon"></span>
+                                Client Registries
+                            </span>
+                            <div class="relative flex-1 max-w-md">
+                                <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                                <input type="text" id="cust-search" oninput="renderCustomers()" placeholder="Search clients by name, email or status..." class="w-full bg-neutral-900 border border-neutral-800 rounded-full pl-9 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-neon transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto w-full">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-neutral-900 text-[10px] font-bold tracking-widest text-gray-400 uppercase bg-neutral-900/40">
+                                        <th class="py-4 px-6">Client Profile</th>
+                                        <th class="py-4 px-6">Active Plan</th>
+                                        <th class="py-4 px-6">Status</th>
+                                        <th class="py-4 px-6 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-table-body" class="divide-y divide-neutral-900 text-sm">
+                                    <!-- Dynamic records inject here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Empty State visual indicator -->
+                        <div id="table-empty-state" class="hidden p-12 text-center text-gray-500">
+                            <i data-lucide="users-round" class="w-12 h-12 mx-auto mb-4 text-neutral-700"></i>
+                            <p class="text-sm">No client directories found. Use the sidebar to register new customers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION BANNER -->
+    <section class="py-20 relative bg-neutral-950 border-t border-neutral-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+            <h2 class="text-4xl sm:text-6xl font-display font-black tracking-tight uppercase text-white">
+                Ready to Join the <span class="text-brand-neon">1%</span>?
+            </h2>
+            <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+                Stop wishing for progress. Execute the work with the highest precision tools in the industry today. Claim your 3-day pass now.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="openModal('Claim Your Free Pass', 'Enter your name and email to receive a VIP 3-Day pass straight to your inbox.')" class="w-full sm:w-auto px-8 py-4 bg-brand-neon text-black font-extrabold rounded-full tracking-wide uppercase shadow-neon-glowing-btn hover:bg-white hover:scale-105 transition-all duration-300">
+                    Get Free 3-Day Pass
+                </button>
+                <a href="#pricing" class="w-full sm:w-auto px-8 py-4 bg-transparent border border-neutral-800 text-gray-300 font-semibold rounded-full hover:border-white hover:text-white transition-all duration-300">
+                    View Memberships
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-darkBg pt-16 pb-8 border-t border-neutral-900 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-12">
+                <!-- Branding column -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="#" class="flex items-center">
+                        <span class="font-display font-black text-2xl tracking-tighter text-white select-none">
+                            muffi<span class="text-brand-neon logo-glow -ml-[4px] font-black">Fit</span>
+                        </span>
+                    </a>
+                    <p class="text-gray-500 max-w-sm leading-relaxed">
+                        Precision-engineered training environments. Uncompromising performance recovery protocols. Certified trainers dedicated to complete bodily metamorphosis.
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-400 hover:text-brand-neon hover:border-brand-neon hover:shadow-neon-glow transition-all" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-400 hover:text-brand-neon hover:border-brand-neon hover:shadow-neon-glow transition-all" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-400 hover:text-brand-neon hover:border-brand-neon hover:shadow-neon-glow transition-all" aria-label="Twitter">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-400 hover:text-brand-neon hover:border-brand-neon hover:shadow-neon-glow transition-all" aria-label="Youtube">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs">Explore Area</h4>
+                    <ul class="space-y-2.5 text-gray-400">
+                        <li><a href="#features" class="hover:text-brand-neon transition-colors">Elite Facilities</a></li>
+                        <li><a href="#classes" class="hover:text-brand-neon transition-colors">Class Timetable</a></li>
+                        <li><a href="#pricing" class="hover:text-brand-neon transition-colors">Affordable Pricing</a></li>
+                        <li><a href="#testimonials" class="hover:text-brand-neon transition-colors">Real Transformations</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Input -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs">Stay Tactical</h4>
+                    <p class="text-gray-500">Subscribe for early training workshop launches, nutrition guides, and performance updates.</p>
+                    <form onsubmit="handleSubscribe(event)" class="space-y-2">
+                        <div class="relative flex">
+                            <input type="email" required placeholder="Enter active email" class="w-full bg-neutral-900 border border-neutral-800 rounded-l-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-neon transition-colors text-xs">
+                            <button type="submit" class="bg-brand-neon text-black font-extrabold px-6 rounded-r-xl hover:bg-white hover:scale-105 transition-all text-xs">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="w-full h-px bg-neutral-900 my-8"></div>
+
+            <!-- copyright -->
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 muffiFit Industries. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookie settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE USER NOTIFICATION / POPUP MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-neutral-950 border border-neutral-800 w-full max-w-lg rounded-3xl overflow-hidden relative shadow-2xl animate-in fade-in zoom-in duration-300">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="p-8 space-y-6">
+                <!-- Modal Title -->
+                <div class="space-y-2">
+                    <span class="text-brand-neon text-xs font-bold tracking-widest uppercase" id="modal-subtitle">muffiFit EXCLUSIVE</span>
+                    <h3 class="text-3xl font-display font-black text-white uppercase" id="modal-title">Registration</h3>
+                </div>
+                
+                <p class="text-gray-400 text-sm leading-relaxed" id="modal-description">
+                    Fill in your details below. One of our performance strategists will reach out within 2 hours.
+                </p>
+
+                <!-- Feedback Message (Hidden Initially) -->
+                <div id="modal-success-msg" class="hidden p-4 bg-emerald-950/50 border border-emerald-500/30 rounded-2xl text-emerald-400 text-sm">
+                    Success! Your request has been logged. Check your email for further confirmation.
+                </div>
+
+                <!-- Registration Form -->
+                <form id="modal-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold uppercase text-gray-400">Full Name</label>
+                        <input type="text" id="modal-full-name" required placeholder="John Doe" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-neon transition-colors text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold uppercase text-gray-400">Active Email</label>
+                        <input type="email" id="modal-email-addr" required placeholder="john@example.com" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-neon transition-colors text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold uppercase text-gray-400">Target Focus</label>
+                        <select id="modal-focus-plan" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-neon transition-colors text-sm">
+                            <option value="Basic Core">Basic Core Plan</option>
+                            <option value="Pro Excel">Pro Excel Plan</option>
+                            <option value="Black Elite">Black Elite Plan</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 mt-2 bg-brand-neon text-black font-extrabold uppercase tracking-wider rounded-xl hover:bg-white hover:scale-105 transition-all duration-300 shadow-neon-glowing-btn">
+                        Confirm Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ACTIONS AND ANIMATIONS -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Admin database setup with LocalStorage fallbacks
+        let defaultCustomers = [
+            { id: 1, name: "Marcus Aurelius", email: "marcus@rome.gov", plan: "Black Elite", status: "Active" },
+            { id: 2, name: "Diana Prince", email: "diana@themyscira.org", plan: "Pro Excel", status: "Active" },
+            { id: 3, name: "Bruce Wayne", email: "bruce@wayne.co", plan: "Black Elite", status: "Active" },
+            { id: 4, name: "Clark Kent", email: "clark@dailyplanet.com", plan: "Basic Core", status: "Pending" }
+        ];
+
+        let customers = JSON.parse(localStorage.getItem('muffiFit_clients')) || defaultCustomers;
+
+        // 1. Sticky Navigation Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('py-2', 'shadow-lg');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // 2. Mobile Menu Toggle Logic
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        function toggleMobileMenu() {
+            mobileDrawer.classList.toggle('hidden');
+            const isOpen = !mobileDrawer.classList.contains('hidden');
+            mobileBtn.innerHTML = isOpen ? `<i data-lucide="x" class="w-7 h-7"></i>` : `<i data-lucide="menu" class="w-7 h-7"></i>`;
+            lucide.createIcons();
+        }
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        // 3. Dynamic Class Filter Tab Management
+        function filterClasses(category) {
+            const cards = document.querySelectorAll('.class-card');
+            const buttons = document.querySelectorAll('.class-filter-btn');
+            
+            // Set active state styling on buttons
+            buttons.forEach(btn => {
+                if (btn.id === `btn-${category}`) {
+                    btn.className = "class-filter-btn px-5 py-2.5 rounded-full font-bold bg-brand-neon text-black transition-all duration-300";
+                } else {
+                    btn.className = "class-filter-btn px-5 py-2.5 rounded-full font-bold bg-neutral-900 text-gray-400 hover:text-white border border-neutral-800 transition-all duration-300";
+                }
+            });
+
+            // Filter actual cards
+            cards.forEach(card => {
+                const itemCategory = card.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    card.style.display = 'flex';
+                    card.classList.add('animate-in', 'fade-in', 'zoom-in-95', 'duration-300');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('animate-in', 'fade-in', 'zoom-in-95', 'duration-300');
+                }
+            });
+        }
+
+        // 4. Interactive Pricing Switch (Monthly vs. Annual)
+        let isAnnual = false;
+        function togglePricing() {
+            isAnnual = !isAnnual;
+            const indicator = document.getElementById('toggle-indicator');
+            const container = document.getElementById('pricing-toggle-container');
+            
+            // Toggle element visual state
+            if (isAnnual) {
+                indicator.classList.remove('left-1');
+                indicator.classList.add('right-1');
+                container.classList.add('border-brand-neon');
+            } else {
+                indicator.classList.remove('right-1');
+                indicator.classList.add('left-1');
+                container.classList.remove('border-brand-neon');
+            }
+
+            // Target tiers pricing values
+            const prices = {
+                basic: isAnnual ? 23 : 29,
+                pro: isAnnual ? 47 : 59,
+                elite: isAnnual ? 79 : 99
+            };
+
+            document.getElementById('price-basic').textContent = prices.basic;
+            document.getElementById('price-pro').textContent = prices.pro;
+            document.getElementById('price-elite').textContent = prices.elite;
+
+            const periods = ['basic', 'pro', 'elite'];
+            periods.forEach(p => {
+                document.getElementById(`period-${p}`).textContent = isAnnual ? ' / year' : ' / month';
+                document.getElementById(`billed-${p}`).textContent = isAnnual ? 'Billed annually (Save 20%)' : 'Billed month-to-month';
+            });
+        }
+
+        // 5. Testimonial Slideshow Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        
+        function showSlide(index) {
+            slides.forEach((slide, idx) => {
+                if (idx === index) {
+                    slide.classList.remove('hidden');
+                    slide.classList.add('block');
+                } else {
+                    slide.classList.remove('block');
+                    slide.classList.add('hidden');
+                }
+            });
+        }
+
+        // Auto transition slides
+        setInterval(nextSlide, 8000);
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // 6. Unified Modal Setup
+        const modal = document.getElementById('booking-modal');
+        const mTitle = document.getElementById('modal-title');
+        const mDesc = document.getElementById('modal-description');
+        const mForm = document.getElementById('modal-form');
+        const mSuccess = document.getElementById('modal-success-msg');
+
+        function openModal(title, description) {
+            mTitle.textContent = title;
+            mDesc.textContent = description;
+            mSuccess.classList.add('hidden');
+            mForm.classList.remove('hidden');
+            mForm.reset();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Lock background scrolling
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = ''; // Unlock background scrolling
+        }
+
+        // Handle Escape Key to Close Modal
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // 7. Form Integrations
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('modal-full-name').value;
+            const email = document.getElementById('modal-email-addr').value;
+            const plan = document.getElementById('modal-focus-plan').value;
+
+            // Automatically inject registration into our client database section as "Pending" lead
+            const newLead = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                plan: plan,
+                status: "Pending"
+            };
+            customers.unshift(newLead);
+            saveCustomers();
+            renderCustomers();
+
+            // Show successful banner
+            mForm.classList.add('hidden');
+            mSuccess.classList.remove('hidden');
+            
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            openModal('Subscription Active!', 'Thank you for joining our elite newsletter! We will keep you updated with training strategies, meal prep routines, and early program drops.');
+            e.target.reset();
+        }
+
+        // 8. Admin Database System Operations (muffiFit Lead & Customer Directory Workspace)
+        function saveCustomers() {
+            localStorage.setItem('muffiFit_clients', JSON.stringify(customers));
+        }
+
+        function addCustomer(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('cust-name').value.trim();
+            const emailVal = document.getElementById('cust-email').value.trim();
+            const planVal = document.getElementById('cust-plan').value;
+            const statusVal = document.getElementById('cust-status').value;
+
+            const newCust = {
+                id: Date.now(),
+                name: nameVal,
+                email: emailVal,
+                plan: planVal,
+                status: statusVal
+            };
+
+            customers.unshift(newCust);
+            saveCustomers();
+            renderCustomers();
+            
+            // Reset Admin form
+            document.getElementById('admin-add-client-form').reset();
+        }
+
+        function deleteCustomer(id) {
+            customers = customers.filter(c => c.id !== id);
+            saveCustomers();
+            renderCustomers();
+        }
+
+        function toggleStatus(id) {
+            customers = customers.map(c => {
+                if (c.id === id) {
+                    return { ...c, status: c.status === 'Active' ? 'Pending' : 'Active' };
+                }
+                return c;
+            });
+            saveCustomers();
+            renderCustomers();
+        }
+
+        function getEstRevenue() {
+            return customers.reduce((acc, c) => {
+                if (c.status !== 'Active') return acc;
+                let price = 0;
+                if (c.plan.includes('Basic')) price = 29;
+                else if (c.plan.includes('Pro')) price = 59;
+                else if (c.plan.includes('Black')) price = 99;
+                return acc + price;
+            }, 0);
+        }
+
+        function renderCustomers() {
+            const tbody = document.getElementById('customer-table-body');
+            const searchVal = document.getElementById('cust-search').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            const filtered = customers.filter(c => {
+                return c.name.toLowerCase().includes(searchVal) || 
+                       c.email.toLowerCase().includes(searchVal) ||
+                       c.plan.toLowerCase().includes(searchVal) ||
+                       c.status.toLowerCase().includes(searchVal);
+            });
+
+            // Update stats
+            document.getElementById('dash-total').textContent = customers.length;
+            document.getElementById('dash-active').textContent = customers.filter(c => c.status === 'Active').length;
+            document.getElementById('dash-revenue').textContent = `$${getEstRevenue()}`;
+
+            if (filtered.length === 0) {
+                document.getElementById('table-empty-state').classList.remove('hidden');
+            } else {
+                document.getElementById('table-empty-state').classList.add('hidden');
+            }
+
+            filtered.forEach(c => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-neutral-900/40 transition-colors duration-150";
+
+                const statusColor = c.status === 'Active' ? 'text-brand-neon bg-brand-neon/10 border-brand-neon/20' : 'text-brand-accentOrange bg-brand-accentOrange/10 border-brand-accentOrange/20';
+
+                tr.innerHTML = `
+                    <td class="py-4 px-6">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-white text-sm">${c.name}</span>
+                            <span class="text-xs text-gray-500 font-medium">${c.email}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs font-semibold text-gray-300">${c.plan}</span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <span onclick="toggleStatus(${c.id})" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border cursor-pointer select-none transition-all ${statusColor}">
+                            ${c.status}
+                        </span>
+                    </td>
+                    <td class="py-4 px-6 text-right">
+                        <button onclick="deleteCustomer(${c.id})" class="p-1.5 rounded-lg bg-neutral-900 hover:bg-brand-accentOrange/10 border border-neutral-800 hover:border-brand-accentOrange/30 text-gray-400 hover:text-brand-accentOrange transition-all" title="Delete Client">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Boot-up initial renders
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCustomers();
+        });
+    </script>
+</body>
+</html>
